@@ -12,6 +12,7 @@ public class Turma {
     }
 
     public void adicionarAluno(Aluno aluno){
+
         this.alunos.add(aluno);
         System.out.println("Aluno " + aluno.getNome() + " adicionado!");
     }
@@ -38,22 +39,18 @@ public class Turma {
     }
 
     public void removerAluno(int matricula) {
-        // 1. Obtenha o iterator da lista
+
         Iterator<Aluno> iterator = alunos.iterator();
         boolean encontrado = false;
 
-        // 2. Percorra a lista usando o iterator
-        while (iterator.hasNext()) {
-            // 3. Obtenha o próximo aluno
-            Aluno aluno = iterator.next();
 
-            // 4. Verifique a condição
+        while (iterator.hasNext()) {
+            Aluno aluno = iterator.next();
             if (aluno.getMatricula() == matricula) {
-                // 5. Use o método remove() do PRÓPRIO ITERATOR
                 iterator.remove();
                 encontrado = true;
                 System.out.println("Aluno removido com sucesso.");
-                break; // Interrompe o loop, pois a matrícula é única
+                break;
             }
         }
 
