@@ -10,14 +10,15 @@ public class Main {
 
         int opcao = 0;
 
-        while (opcao != 6){
+        while (opcao != 7){
             System.out.println("===== OPÇÕES =====");
             System.out.println("1. Adicionar aluno");
             System.out.println("2. Lista alunos");
             System.out.println("3. Bucar alunos por matrícula");
             System.out.println("4. Remover aluno");
             System.out.println("5. Calcular média da turma");
-            System.out.println("6. Sair");
+            System.out.println("6. Buscar aluno por nome");
+            System.out.println("7. Sair");
 
             opcao = sc.nextInt();
             sc.nextLine(); // limpar o buffer
@@ -66,6 +67,19 @@ public class Main {
                     break;
 
                 case 6:
+                    System.out.print("Digite o nome do aluno a ser encotrado");
+                    String buscaNome = sc.nextLine();
+                    Aluno alunoNome = turma.buscarPorNome(buscaNome);
+                    if(alunoNome != null){
+                        System.out.print("Aluno encontrado: ");
+                        alunoNome.exibirInfo();
+
+                    }else{
+                        System.out.println("Aluno não encontrado! ");
+                    }
+                    break;
+
+                case 7:
                     System.out.println("Saindo do sistema...");
                     break;
 

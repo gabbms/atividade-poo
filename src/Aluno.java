@@ -34,7 +34,7 @@ public class Aluno {
     }
 
     public void exibirInfo(){
-        System.out.println("Matrícula: "+ matricula + "\nNome: " + nome + "\nNota: " + nota);
+        System.out.println("Nome: " + nome + "\nMatrícula: "+ matricula  + "\nNota: " + nota + "\n");
 
     }
 }

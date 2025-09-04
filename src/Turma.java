@@ -1,20 +1,32 @@
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.Objects;
 
 public class Turma {
     private String nomeTurma;
     private ArrayList<Aluno> alunos;
+    private ArrayList<Double> notas;
 
 
     public Turma(String nomeTurma){
         this.nomeTurma = nomeTurma;
         this.alunos = new ArrayList<>();
+        this.notas = new ArrayList<>();
     }
 
-    public void adicionarAluno(Aluno aluno){
+    public void adicionarAluno(Aluno novoAluno){
+        for(Aluno alunoExistente : this.alunos){
+            if(alunoExistente.getMatricula() == novoAluno.getMatricula()){
+                System.out.println("Já existe um aluno com essa matrícula! ");
+                return;
+            }
+        }
+        this.alunos.add(novoAluno);
+        for(Aluno aluno: alunos){
+            this.notas.add(aluno.getNota());
+        }
+        System.out.println("Aluno " + novoAluno.getNome() + " adicionado com sucesso!");
 
-        this.alunos.add(aluno);
-        System.out.println("Aluno " + aluno.getNome() + " adicionado!");
     }
 
     public void listarAlunos(){
@@ -32,6 +44,15 @@ public class Turma {
     public Aluno buscarAlunoPorMatricula(int matricula){
         for(Aluno aluno : alunos){
             if(aluno.getMatricula() == matricula){
+                return aluno;
+            }
+        }
+        return null;
+    }
+
+    public Aluno buscarPorNome(String nome){
+        for(Aluno aluno: alunos){
+            if(Objects.equals(aluno.getNome(), nome)){
                 return aluno;
             }
         }
